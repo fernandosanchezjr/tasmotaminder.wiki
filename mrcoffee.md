@@ -46,10 +46,56 @@ I have several smart plugs, but for the sake of this example we will focus on `c
 
 Do note: these plugs report ON/OFF state changes immediately, but regular power use is reported every 5 minutes. For our purposes, this reporting latency is sufficient. This may not be the case for all applications, especially safety, medical or critical applications! BE CAREFUL!
 
-From Grafana, with a simple dashboard (an excercise left to the reader!) we can see power consumption of an idle Mr Coffee that shows the clock:
+From Grafana, with a simple dashboard (an excercise left to the reader!) we can see power consumption of an idle Mr Coffee displaying a running clock:
 
-![Mr Coffee power consumption on idle](mr-coffee-idle-grafana.png)
+![Mr Coffee power consumption at idle](mr-coffee-idle-grafana.png)
 
-[Mr Coffee power consumption on idle](mr-coffee-idle-grafana.png)
+[Mr Coffee power consumption at idle](mr-coffee-idle-grafana.png)
 
 In the graph we can see the plug reporting in at 1 Watt on idle.
+
+## Mr. Coffee at runtime
+
+![Mr Coffee power consumption at runtime](mr-coffee-running-grafana.png)
+
+[Mr Coffee power consumption at runtime](mr-coffee-running-grafana.png)
+
+At runtime, Mr. Coffee seems to draw a maximum 1050 Watts in pulses of about 10 minutes in duration, according to the EZPlug+. Due to metrics being reported every 5 minutes, we do not get better resolution, but for our application this is enough.
+
+## Tasmotaminder rule: attempt 1
+
+I decided to try the following rule as a first attempt:
+
+```yaml
+- deviceId: EZPlug_10BFE3
+  powerTimer:
+    # device consumes more than 1 Watt
+    power: 1
+    # let the device run for 1 hour to brew and keep the coffee warm
+    runtimeSeconds: 3600
+    # reset after runtime - we want the device to return to a state where we can hit the `BREW NOW` button again
+    # next time
+    action: reset
+```
+
+This rule failed to have any effect on Mr. Coffee. While the reset was being received by the EZPlug+ and was visible in console logs, it was not having any effect on the appliance, which would continue its heating cycle.
+
+I don't understand the inner workings of Mr. Coffee, but after some manual prodding of the EZPlug+ I found that adding a delay in the reset (OFF, then ON again) of at least 30 seconds seemed to "reset" Mr. Coffee and get it to forget its brewing cycle.
+
+## Tasmotaminder rule: attempt 2
+
+```yaml
+- deviceId: EZPlug_10BFE3
+  # the coffeemaker will forget about the coffee cycle if powered off for a few seconds
+  resetDurationSeconds: 300
+  powerTimer:
+    # device consumes more than 1 Watt
+    power: 1
+    # let the device run for 1 hour to brew and keep the coffee warm
+    runtimeSeconds: 3600
+    # reset after runtime - we want the device to return to a state where we can hit the `BREW NOW` button again
+    # next time
+    action: reset
+```
+
+For our second attempt, we added `resetDurationSeconds: 300` to set the interval between OFF and ON to 5 minutes. Mr. Coffee now stops heating up after an hour and we can hit the "BREW NOW" button any time we want.
