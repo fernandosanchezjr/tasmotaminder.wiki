@@ -98,4 +98,4 @@ I don't understand the inner workings of Mr. Coffee, but after some manual prodd
     action: reset
 ```
 
-For our second attempt, we added `resetDurationSeconds: 300` to set the interval between OFF and ON to 5 minutes. Mr. Coffee now stops heating up after an hour and we can hit the "BREW NOW" button any time we want.
+For the second attempt, I added `resetDurationSeconds: 300` to set the interval between OFF and ON to 5 minutes. Mr. Coffee now stops heating up after an hour and we can hit the "BREW NOW" button any time we want.
