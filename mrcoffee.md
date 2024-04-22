@@ -1,4 +1,4 @@
-# EZPlug+ and Mr. Coffee
+# EZPlug+ and Mr. Coffee: as little automation as needed
 
 ![My wife asked me not to post photos of the kitchen](mrcoffee.png) 
 
