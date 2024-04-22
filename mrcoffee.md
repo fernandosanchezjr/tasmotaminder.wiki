@@ -1,6 +1,6 @@
 # EZPlug+ and Mr. Coffee
 
-![mrcoffee](mrcoffee.png)
+![mrcoffee](mrcoffee.png | width=100)
 
 
 
