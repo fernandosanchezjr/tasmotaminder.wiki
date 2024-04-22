@@ -1,3 +1,3 @@
 # Tasmotaminder recipes
 
-* [Mr. Coffee](https://github.com/fernandosanchezjr/tasmotaminder/wiki/mrcoffee)
+* [EZPlug+ and Mr. Coffee: as little automation as needed](https://github.com/fernandosanchezjr/tasmotaminder/wiki/mrcoffee)
