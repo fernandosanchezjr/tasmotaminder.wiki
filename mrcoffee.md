@@ -8,7 +8,7 @@
 
 * We never brew on a set timer
   * Next time we should get the version without a timer!
-* We often brew one cup, but some days may brew more
+* We often brew once a day, but some days may brew more than once
 * We forget to turn this appliance off
 
 ## What we want
@@ -39,9 +39,9 @@ I have several smart plugs, but for the sake of this example we will focus on `c
 
 ```
 19:29:26.640 MQT: tele/EZPlug_10BFE3/SENSOR = {"Time":"2024-04-22T19:29:26","ENERGY":{"TotalStartTime":"2023-09-06T05:40:07","Total":49.125,"Yesterday":0.224,"Today":0.016,"Period": 0,"Power": 1,"ApparentPower": 8,"ReactivePower": 8,"Factor":0.10,"Voltage":132,"Current":0.062}}
-19:34:26.668 MQT: tele/EZPlug_10BFE3/STATE = {"Time":"2024-04-22T19:34:26","Uptime":"21T22:20:56","UptimeSec":1894856,"Heap":32,"SleepMode":"Dynamic","Sleep":50,"LoadAvg":19,"MqttCount":39,"POWER1":"ON","Wifi":{"AP":1,"SSId":"SCL-5","BSSId":"A8:70:5D:D7:52:82","Channel":6,"Mode":"11n","RSSI":80,"Signal":-60,"LinkCount":23,"Downtime":"0T00:09:12"}}
+19:34:26.668 MQT: tele/EZPlug_10BFE3/STATE = {"Time":"2024-04-22T19:34:26","Uptime":"21T22:20:56","UptimeSec":1894856,"Heap":32,"SleepMode":"Dynamic","Sleep":50,"LoadAvg":19,"MqttCount":39,"POWER1":"ON","Wifi":{"AP":1,"SSId":"SOME-WIFI","BSSId":"DE:AD:BE:EF:FA:DD","Channel":6,"Mode":"11n","RSSI":80,"Signal":-60,"LinkCount":23,"Downtime":"0T00:09:12"}}
 19:34:26.676 MQT: tele/EZPlug_10BFE3/SENSOR = {"Time":"2024-04-22T19:34:26","ENERGY":{"TotalStartTime":"2023-09-06T05:40:07","Total":49.125,"Yesterday":0.224,"Today":0.016,"Period": 0,"Power": 1,"ApparentPower": 8,"ReactivePower": 8,"Factor":0.10,"Voltage":132,"Current":0.061}}
-19:39:26.626 MQT: tele/EZPlug_10BFE3/STATE = {"Time":"2024-04-22T19:39:26","Uptime":"21T22:25:56","UptimeSec":1895156,"Heap":32,"SleepMode":"Dynamic","Sleep":50,"LoadAvg":19,"MqttCount":39,"POWER1":"ON","Wifi":{"AP":1,"SSId":"SCL-5","BSSId":"A8:70:5D:D7:52:82","Channel":6,"Mode":"11n","RSSI":84,"Signal":-58,"LinkCount":23,"Downtime":"0T00:09:12"}}
+19:39:26.626 MQT: tele/EZPlug_10BFE3/STATE = {"Time":"2024-04-22T19:39:26","Uptime":"21T22:25:56","UptimeSec":1895156,"Heap":32,"SleepMode":"Dynamic","Sleep":50,"LoadAvg":19,"MqttCount":39,"POWER1":"ON","Wifi":{"AP":1,"SSId":"SOME-WIFI","BSSId":"DE:AD:BE:EF:FA:DD","Channel":6,"Mode":"11n","RSSI":84,"Signal":-58,"LinkCount":23,"Downtime":"0T00:09:12"}}
 ```
 
 Do note: these plugs report ON/OFF state changes immediately, but regular power use is reported every 5 minutes. For our purposes, this reporting latency is sufficient. This may not be the case for all applications, especially safety, medical or critical applications! BE CAREFUL!
