@@ -99,3 +99,5 @@ I don't understand the inner workings of Mr. Coffee, but after some manual prodd
 ```
 
 For the second attempt, I added `resetDurationSeconds: 300` to set the interval between OFF and ON to 5 minutes. Mr. Coffee now stops heating up after an hour and we can hit the "BREW NOW" button any time we want.
+
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/fernandosanchezjr)
