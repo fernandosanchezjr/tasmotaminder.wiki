@@ -62,7 +62,7 @@ In the graph we can see the plug reporting in at 1 Watt on idle.
 
 At runtime, Mr. Coffee seems to draw a maximum 1050 Watts in pulses of about 10 minutes in duration, according to the EZPlug+. Due to metrics being reported every 5 minutes, we do not get better resolution, but for our application this is enough.
 
-## Tasmotaminder rule: attempt 1
+## tasmotaminder rule: attempt 1
 
 I decided to try the following rule as a first attempt:
 
@@ -82,7 +82,7 @@ This rule failed to have any effect on Mr. Coffee. While the reset was being rec
 
 I don't understand the inner workings of Mr. Coffee, but after some manual prodding of the EZPlug+ I found that adding a delay in the reset (OFF, then ON again) of at least 30 seconds seemed to "reset" Mr. Coffee and get it to forget its brewing cycle.
 
-## Tasmotaminder rule: attempt 2
+## tasmotaminder rule: attempt 2
 
 ```yaml
 - deviceId: EZPlug_10BFE3
