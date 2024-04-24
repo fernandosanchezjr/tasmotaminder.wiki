@@ -12,7 +12,7 @@ At home we have two electric bicycles that come with beefy charging power bricks
 ## Our usage pattern
 
 * We ride our bikes a couple of times a week
-* We rarely ride more than once a day
+  * We rarely ride more than once a day
 * We have a dedicated spot in the garage for the bikes
   * Chargers are set up next to the bikes
 
