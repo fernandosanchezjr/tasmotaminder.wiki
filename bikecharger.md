@@ -53,7 +53,7 @@ I have several smart plugs, but for the sake of this example we will focus on `b
 
 Do note: these plugs report ON/OFF state changes immediately, but regular power use is reported every 5 minutes. For our purposes, this reporting latency is sufficient. This may not be the case for all applications, especially safety, medical or critical applications! BE CAREFUL!
 
-From Grafana, with a simple dashboard (an excercise left to the reader!) we can see combined power consumption of both bicycle chargers, and power consumption decreasing over time. In this specific case, we have turned on the smart plug with both bicycles fully charged.
+From Grafana, with a simple dashboard (an excercise left to the reader!), we can see combined power consumption of both bicycle chargers and power consumption decreasing over time. In this specific case, we have turned on the smart plug with both bicycles fully charged.
 
 ![Charger power consumption when batteries are fully charged](bike-chargers-full.png)
 
