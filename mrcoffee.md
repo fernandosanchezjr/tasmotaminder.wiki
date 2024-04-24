@@ -46,7 +46,7 @@ I have several smart plugs, but for the sake of this example we will focus on `c
 
 Do note: these plugs report ON/OFF state changes immediately, but regular power use is reported every 5 minutes. For our purposes, this reporting latency is sufficient. This may not be the case for all applications, especially safety, medical or critical applications! BE CAREFUL!
 
-From Grafana, with a simple dashboard (an excercise left to the reader!) we can see power consumption of an idle Mr Coffee displaying a running clock:
+From Grafana, with a simple dashboard (an excercise left to the reader!), we can see power consumption of an idle Mr Coffee displaying a running clock:
 
 ![Mr Coffee power consumption at idle](mr-coffee-idle-grafana.png)
 
