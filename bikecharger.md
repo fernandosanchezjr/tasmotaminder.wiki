@@ -53,7 +53,7 @@ I have several smart plugs, but for the sake of this example we will focus on `b
 
 Do note: these plugs report ON/OFF state changes immediately, but regular power use is reported every 5 minutes. For our purposes, this reporting latency is sufficient. This may not be the case for all applications, especially safety, medical or critical applications! BE CAREFUL!
 
-From Grafana, with a simple dashboard (an excercise left to the reader!) we can see combined power consumption of both bicycle chargers, and power consumption going down over time. In this specific case, we have turned on the smart plug with both bicycles fully charged.
+From Grafana, with a simple dashboard (an excercise left to the reader!) we can see combined power consumption of both bicycle chargers, and power consumption decreasing over time. In this specific case, we have turned on the smart plug with both bicycles fully charged.
 
 ![Charger power consumption when batteries are fully charged](bike-chargers-full.png)
 
@@ -66,7 +66,8 @@ An apparent pattern with both chargers seems to be that when the green light tur
 ```yaml
 # bike plug
 - deviceId: EZPlug_6E6729
-  # turn plug off immediately when consuming less than 8 watts - when the green lights are on
+  # turn plug off immediately when consuming less 
+  # than 8 watts - when the green lights are on
   powerTimer:
     power: 8
     powerComparison: lessThan
@@ -84,5 +85,17 @@ With this rule in place, the chargers now turn on at 10 pm and turn off after ch
 [Charger power consumption when batteries are fully charged](bike-chargers-running.png)
 
 The above example shows data from a charging session where one bike was fully charged and the other needed charging.
+
+## Impact of schedule on rule
+
+We leave the bikes plugged in most of the time. We will move bikes and unplug chargers when doing stuff in the garage.
+
+* If we leave the bikes plugged in
+  * Smart plug turns on at 10 pm
+  * Chargers run for a short period of time, with power consumption decreasing over time
+  * Power consumption goes below our threshold, smart plug is turned off
+* If the bikes are not plugged in
+  * Smart plug turns on at 10 pm
+  * Power consumption under our threshold, smart plug is turned off
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/fernandosanchezjr)
